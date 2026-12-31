@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KR 24.1 - Kunjungan Rumah</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f5f7f8;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --border: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 245px;
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .badge-kr {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 12px;
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+      margin-bottom: 20px;
+    }
+    .nav-item-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 3px;
+      cursor: pointer;
+    }
+    .nav-item-btn:hover { background: #f3f4f6; }
+    .nav-item-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 28px 36px;
+      max-width: 1200px;
+    }
+    .top-filters {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .filter-select {
+      border: 0;
+      border-bottom: 1.5px solid #cbd5e1;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 0.92rem;
+      color: #334155;
+      min-width: 130px;
+    }
+    .page-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .page-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 3px;
+    }
+    .skrining-select {
+      margin-top: 18px;
+      max-width: 280px;
+      border: 1.5px solid #1f2937;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      background: #fff;
+    }
+    .metric-label {
+      margin-top: 28px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .metric-big {
+      font-size: 3.1rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+    .desa-row {
+      display: grid;
+      grid-template-columns: 170px 1fr 56px;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .desa-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #1f2937;
+    }
+    .bar-track {
+      height: 14px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0d9488, #16a34a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .panel-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .footer-note {
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 860px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .main { padding: 20px; }
+      .desa-row { grid-template-columns: 120px 1fr 44px; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <span class="badge-kr">KR 24.1</span>
+    <div class="brand-title">Kunjungan Rumah</div>
+    <div class="brand-sub">LONG MESANGAT</div>
+
+    <button class="nav-item-btn" data-tab="dashboard" onclick="switchTab('dashboard')">◫ Dashboard</button>
+    <button class="nav-item-btn active" data-tab="skrining" onclick="switchTab('skrining')">◉ Hasil Skrining</button>
+    <button class="nav-item-btn" data-tab="data" onclick="switchTab('data')">≡ Data Kunjungan</button>
+    <button class="nav-item-btn" data-tab="tindak" onclick="switchTab('tindak')">✓ Tindak Lanjut</button>
+    <button class="nav-item-btn" data-tab="laporan" onclick="switchTab('laporan')">◫ Laporan</button>
+    <button class="nav-item-btn" data-tab="pws" onclick="switchTab('pws')">▮ PWS Infografis</button>
+    <button class="nav-item-btn" data-tab="kualitas" onclick="switchTab('kualitas')">◇ Kualitas Data</button>
+  </aside>
+
+  <main class="main">
+    <div class="top-filters">
+      <select id="filterTahun" class="filter-select" onchange="renderAll()">
+        <option value="2026">2026</option>
+      </select>
+      <select id="filterBulan" class="filter-select" onchange="renderAll()">
+        <option value="ALL">Semua Bulan</option>
+        <option value="01">Januari</option>
+        <option value="02">Februari</option>
+        <option value="03">Maret</option>
+        <option value="04">April</option>
+        <option value="05">Mei</option>
+        <option value="06">Juni</option>
+        <option value="07">Juli</option>
+        <option value="08">Agustus</option>
+        <option value="09">September</option>
+        <option value="10">Oktober</option>
+        <option value="11">November</option>
+        <option value="12">Desember</option>
+      </select>
+    </div>
+
+    <div id="statusMsg" class="text-muted small mb-3">Memuat data...</div>
+
+    <!-- TAB 1: HASIL SKRINING (Default seperti gambar) -->
+    <section id="tab-skrining" class="tab-section">
+      <h1 class="page-title">Analisis Hasil Skrining</h1>
+      <div class="page-sub">Hasil dan tindak lanjut mengikuti seluruh filter</div>
+
+      <select id="filterSkrining" class="form-select skrining-select" onchange="renderAll()">
+        <option value="ALL">Semua Skrining</option>
+      </select>
+
+      <div class="metric-label">DIEVALUASI</div>
+      <div id="bigEvaluasi" class="metric-big">0</div>
+
+      <div id="desaBars" class="mt-4"></div>
+    </section>
+
+    <!-- TAB 2: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-section d-none">
+      <h1 class="page-title">Ringkasan Dashboard</h1>
+      <div class="page-sub">Rekap kunjungan kader Puskesmas Long Mesangat &amp; Pusban SP 7</div>
+      <div class="row g-3 mt-3">
+        <div class="col-md-4"><div class="panel-card"><div class="text-muted small">Total Kunjungan</div><div id="kpiTotal" class="fs-2 fw-bold">0</div></div></div>
+        <div class="col-md-4"><div class="panel-card"><div class="text-muted small">Dievaluasi</div><div id="kpiEval" class="fs-2 fw-bold text-success">0</div></div></div>
+        <div class="col-md-4"><div class="panel-card"><div class="text-muted small">Kader Aktif</div><div id="kpiKader" class="fs-2 fw-bold text-primary">0</div></div></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DATA KUNJUNGAN -->
+    <section id="tab-data" class="tab-section d-none">
+      <h1 class="page-title">Data Kunjungan</h1>
+      <div class="page-sub">Daftar rincian kunjungan rumah sesuai filter aktif</div>
+      <div class="panel-card mt-3 table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Tanggal</th><th>Kader</th><th>Desa</th><th>Posyandu</th><th>Sasaran</th><th>Skrining</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4-7: RINGKAS -->
+    <section id="tab-tindak" class="tab-section d-none">
+      <h1 class="page-title">Tindak Lanjut</h1>
+      <div id="tindakSummary" class="panel-card mt-3"></div>
+    </section>
+
+    <section id="tab-laporan" class="tab-section d-none">
+      <h1 class="page-title">Laporan</h1>
+      <div class="panel-card mt-3">
+        <p class="mb-2">Rekap siap cetak berdasarkan filter tahun dan bulan aktif.</p>
+        <button class="btn btn-dark btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
+      </div>
+    </section>
+
+    <section id="tab-pws" class="tab-section d-none">
+      <h1 class="page-title">PWS Infografis</h1>
+      <div id="pwsList" class="panel-card mt-3"></div>
+    </section>
+
+    <section id="tab-kualitas" class="tab-section d-none">
+      <h1 class="page-title">Kualitas Data</h1>
+      <div id="kualitasInfo" class="panel-card mt-3"></div>
+    </section>
+
+    <div id="footerNote" class="footer-note">Kualitas data · Sumber: Sheet DataKunjungan</div>
+  </main>
+</div>
+
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycby7yNyDF2OJVcECWvQlt1WFmQPv0DuO-gbInyAi9NxxlVByFNIuOPpDDgLbrnrik-o/exec?mode=json';
+  let rawRows = [];
+  let masterDesa = ['Segoy Makmur', 'Tanah Abang', 'Sumber Sari'];
+  let activeTab = 'skrining';
+
+  window.onload = async () => {
+    try {
+      const resp = await fetch(API_URL);
+      const res = await resp.json();
+      if (res.error) {
+        document.getElementById('statusMsg').textContent = res.error;
+        return;
+      }
+      rawRows = res.rows || [];
+      if (res.masterDesa && res.masterDesa.length) masterDesa = res.masterDesa;
+      initFilters();
+      document.getElementById('statusMsg').textContent = '';
+      renderAll();
+    } catch (err) {
+      document.getElementById('statusMsg').textContent = 'Gagal memuat: ' + err.message;
+    }
+  };
+
+  function initFilters() {
+    const tahunSet = new Set(['2026']);
+    const skriningSet = new Set();
+    rawRows.forEach(r => {
+      if (r.tahun) tahunSet.add(r.tahun);
+      if (r.skrining) skriningSet.add(r.skrining);
+    });
+
+    const selTahun = document.getElementById('filterTahun');
+    selTahun.innerHTML = Array.from(tahunSet).sort().reverse().map(t => `<option value="${t}">${t}</option>`).join('');
+
+    const selSkr = document.getElementById('filterSkrining');
+    const listSkr = Array.from(skriningSet).sort();
+    selSkr.innerHTML = '<option value="ALL">Semua Skrining</option>' +
+      listSkr.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    if (listSkr.includes('Diabetes Melitus')) selSkr.value = 'Diabetes Melitus';
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.nav-item-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('d-none', s.id !== 'tab-' + tab));
+  }
+
+  function getFilteredRows() {
+    const thn = document.getElementById('filterTahun').value;
+    const bln = document.getElementById('filterBulan').value;
+    const skr = document.getElementById('filterSkrining').value;
+
+    return rawRows.filter(r => {
+      const okT = !thn || r.tahun === thn;
+      const okB = bln === 'ALL' || r.bulan === bln;
+      const okS = skr === 'ALL' || r.skrining === skr;
+      return okT && okB && okS;
+    });
+  }
+
+  function renderAll() {
+    const rows = getFilteredRows();
+    const evalRows = rows.filter(r => (r.status || '').toLowerCase().includes('evaluasi'));
+    const countEval = evalRows.length || rows.length;
+
+    document.getElementById('bigEvaluasi').textContent = countEval.toLocaleString('id-ID');
+
+    // Hitung per desa (prioritas master desa + desa lain di data)
+    const desaCount = {};
+    masterDesa.forEach(d => desaCount[d] = 0);
+    rows.forEach(r => {
+      const d = r.desa || 'Lainnya';
+      desaCount[d] = (desaCount[d] || 0) + 1;
+    });
+
+    const desaKeys = Object.keys(desaCount);
+    const maxVal = Math.max(1, ...Object.values(desaCount));
+
+    document.getElementById('desaBars').innerHTML = desaKeys.map(d => {
+      const val = desaCount[d];
+      const pct = Math.round((val / maxVal) * 100);
+      return `
+        <div class="desa-row">
+          <div class="desa-name">${esc(d)}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <div class="text-end fw-semibold small">${val.toLocaleString('id-ID')}</div>
+        </div>
+      `;
+    }).join('');
+
+    // KPI Dashboard
+    const kaderSet = new Set(rows.map(r => r.kader).filter(Boolean));
+    document.getElementById('kpiTotal').textContent = rows.length.toLocaleString('id-ID');
+    document.getElementById('kpiEval').textContent = evalRows.length.toLocaleString('id-ID');
+    document.getElementById('kpiKader').textContent = kaderSet.size.toLocaleString('id-ID');
+
+    // Tabel Data
+    document.getElementById('tableBody').innerHTML = rows.length
+      ? rows.map(r => `
+          <tr>
+            <td>${esc(r.tanggal)}</td>
+            <td>${esc(r.kader)}</td>
+            <td>${esc(r.desa)}</td>
+            <td>${esc(r.posyandu)}</td>
+            <td>${esc(r.sasaran)}</td>
+            <td>${esc(r.skrining)}</td>
+            <td><span class="badge bg-light text-dark border">${esc(r.status)}</span></td>
+          </tr>
+        `).join('')
+      : '<tr><td colspan="7" class="text-center text-muted py-3">Belum ada data pada filter ini.</td></tr>';
+
+    // Tindak lanjut & Kualitas data
+    const nonMaster = rows.filter(r => !masterDesa.includes(r.desa)).length;
+    const kosongSasaran = rows.filter(r => !r.sasaran).length;
+    document.getElementById('tindakSummary').innerHTML =
+      `Total status <b>Dievaluasi</b>: ${evalRows.length} dari ${rows.length} kunjungan.`;
+    document.getElementById('pwsList').innerHTML = desaKeys
+      .map(d => `<div class="mb-2"><b>${esc(d)}</b>: ${desaCount[d]} kunjungan</div>`).join('');
+    document.getElementById('kualitasInfo').innerHTML =
+      `<div>Desa di luar master wilayah: <b>${nonMaster}</b></div><div>Baris tanpa nama sasaran: <b>${kosongSasaran}</b></div>`;
+    document.getElementById('footerNote').textContent =
+      `Kualitas data · ${rows.length} baris terfilter · ${nonMaster} desa di luar master`;
+  }
+
+  function esc(s) {
+    const div = document.createElement('div');
+    div.textContent = s || '';
+    return div.innerHTML;
+  }
+</script>
+</body>
+</html>
