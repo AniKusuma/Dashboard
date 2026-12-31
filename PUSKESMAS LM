@@ -295,7 +295,7 @@
 </div>
 
 <script>
-  const API_URL = 'https://script.google.com/macros/s/AKfycby7yNyDF2OJVcECWvQlt1WFmQPv0DuO-gbInyAi9NxxlVByFNIuOPpDDgLbrnrik-o/exec?mode=json';
+  const API_URL = 'https://script.google.com/macros/s/AKfycby7yNyDF2OJVcECWvQlt1WFmQPv0DuO-gbInyAi9NxxlVByFNIuOPpDDgLbrnrik-o/exec';
   let rawRows = [];
   let masterDesa = ['Segoy Makmur', 'Tanah Abang', 'Sumber Sari'];
   let activeTab = 'skrining';
